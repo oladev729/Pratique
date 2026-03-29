@@ -2,8 +2,8 @@
 include "connexion.php";
 
 // Récupérer toutes les courses avec le nom du chauffeur (jointure)
-$requete = "SELECT c.course_id, c.point_depart, c.point_arrive, c.date_heure, c.image_vehicule,
-CONCAT(ch.prenom, ' ', ch.nom) AS chauffeur, c.statut
+$requete = "SELECT c.course_id, c.point_depart, c.point_arrivee, c.date_heure, c.image_vehicule,
+CONCAT(ch.prenoms, ' ', ch.nom) AS chauffeur, c.statut
 FROM courses c
 LEFT JOIN chauffeurs ch ON c.chauffeur_id = ch.chauffeur_id
 ORDER BY c.date_heure DESC";
@@ -58,7 +58,7 @@ $execution = mysqli_query($connexion, $requete);
             <tr>
                 <td><?php echo $course['course_id']; ?></td>
                 <td><?php echo htmlspecialchars($course['point_depart']); ?></td>
-                <td><?php echo htmlspecialchars($course['point_arrive']); ?></td>
+                <td><?php echo htmlspecialchars($course['point_arrivee']); ?></td>
                 <td><?php echo $course['date_heure']; ?></td>
                 <td>
                     <?php echo $course['chauffeur'] ?
@@ -99,5 +99,16 @@ $execution = mysqli_query($connexion, $requete);
 </div>
 
 <script src="js/bootstrap.bundle.min.js"></script>
+
+
+
+
+
+
+<style>
+     p{position:relative ; left:5px ; right:20px;
+                    font-weight :bold 
+     }  
+</style>
 </body>
 </html>

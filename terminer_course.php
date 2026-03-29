@@ -3,7 +3,7 @@ include 'connexion.php';
 session_start(); // si tu gères des sessions
 
 // Récupérer les courses en cours pour le formulaire
-$res_en_cours = mysqli_query($connexion, "SELECT c.course_id, c.point_depart, c.point_arrive, u.nom AS chauffeur 
+$res_en_cours = mysqli_query($connexion, "SELECT c.course_id, c.point_depart, c.point_arrivee, u.nom AS chauffeur 
                                          FROM courses c 
                                          LEFT JOIN chauffeurs u ON c.chauffeur_id = u.chauffeur_id
                                          WHERE c.statut = 'en cours'");
@@ -35,6 +35,8 @@ if (isset($_POST['submit'])) {
         exit();
     }
 }
+
+
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -79,7 +81,7 @@ if (isset($_POST['submit'])) {
                         <option value="<?php echo $course['course_id']; ?>">
                             #<?php echo $course['course_id']; ?> -
                             <?php echo htmlspecialchars($course['point_depart']); ?>
-                            vers <?php echo htmlspecialchars($course['point_arrive']); ?>
+                            vers <?php echo htmlspecialchars($course['point_arrivee']); ?>
                             Chauffeur: <?php echo htmlspecialchars($course['chauffeur']); ?>
                         </option>
                     <?php endwhile; ?>

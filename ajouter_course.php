@@ -35,10 +35,11 @@
             <input type="text" class="form-control" name="point_depart"
                    placeholder="Ex: Cotonou" required>
         </div>
+        <fieldset>
 
         <div class="mb-3">
             <label class="form-label fw-bold">Point d'Arrivee</label>
-            <input type="text" class="form-control" name="point_arrive"
+            <input type="text" class="form-control" name="point_arrivee"
                    placeholder="Ex: Porto-Novo" required>
         </div>
 
@@ -47,12 +48,14 @@
             <input type="datetime-local" class="form-control"
                    name="date_heure" required>
         </div>
-
+        </fieldset>
         <div class="mb-3">
             <label class="form-label fw-bold">Image vehicule</label>
             <input type="file" class="form-control"
                    name="image_vehicule" required>
         </div>
+
+        <input type="checkbox" name="C1" value="ON">
 
         <button type="submit" class="btn btn-primary" name="submit">
             Ajouter la Course
@@ -61,5 +64,13 @@
 </div>
 
 <script src="js/bootstrap.bundle.min.js"></script>
+
+<style>
+    fieldset {
+        border: 1px solid #145ca5;
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+</style>
 </body>
 </html>

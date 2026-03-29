@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="css/bootstrap.min.css">
 </head>
 <body>
+
+
 <header class="navbar navbar-expand-lg navbar-dark bg-primary">
     <div class="container">
         <a class="navbar-brand fw-bold" href="index.php">
@@ -29,11 +31,18 @@
                 </li>
                 <li class="nav-item">
                     <a style="font-size:17px;" class="nav-link text-white fw-bold"
-                       href="terminer_courses.php">Terminer une Course</a>
+                       href="terminer_course.php">Terminer une Course</a>
                 </li>
             </ul>
         </div>
     </div>
 </header>
+
+<style>
+    a:visited{
+        color: red
+    }
+
+</style>
 </body>
 </html>

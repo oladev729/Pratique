@@ -2,7 +2,7 @@
 include "connexion.php";
 
 // Récupérer les courses EN ATTENTE sans chauffeur
-$req_courses = "SELECT course_id, point_depart, point_arrive, date_heure
+$req_courses = "SELECT course_id, point_depart, point_arrivee, date_heure
                 FROM courses
                 WHERE statut = 'en attente' AND chauffeur_id IS NULL
                 ORDER BY date_heure ASC";
@@ -10,7 +10,7 @@ $req_courses = "SELECT course_id, point_depart, point_arrive, date_heure
 $res_courses = mysqli_query($connexion, $req_courses);
 
 // Récupérer les chauffeurs DISPONIBLES
-$req_chauffeurs = "SELECT chauffeur_id, nom, prenom, telephone
+$req_chauffeurs = "SELECT chauffeur_id, nom, prenoms, telephone
                    FROM chauffeurs WHERE disponible = 1 ORDER BY nom ASC";
 
 $res_chauffeurs = mysqli_query($connexion, $req_chauffeurs);
@@ -58,7 +58,7 @@ $res_chauffeurs = mysqli_query($connexion, $req_chauffeurs);
                         <option value="<?php echo $course['course_id']; ?>">
                             #<?php echo $course['course_id']; ?> -
                             <?php echo htmlspecialchars($course['point_depart']); ?>
-                            vers <?php echo htmlspecialchars($course['point_arrive']); ?>
+                            vers <?php echo htmlspecialchars($course['point_arrivee']); ?>
                             (<?php echo $course['date_heure']; ?>)
                         </option>
                     <?php endwhile; ?>
@@ -73,7 +73,7 @@ $res_chauffeurs = mysqli_query($connexion, $req_chauffeurs);
 
                     <?php while ($ch = mysqli_fetch_assoc($res_chauffeurs)): ?>
                         <option value="<?php echo $ch['chauffeur_id']; ?>">
-                            <?php echo htmlspecialchars($ch['prenom']); ?>
+                            <?php echo htmlspecialchars($ch['prenoms']); ?>
                             <?php echo htmlspecialchars($ch['nom']); ?>
                             - Tel: <?php echo htmlspecialchars($ch['telephone']); ?>
                         </option>

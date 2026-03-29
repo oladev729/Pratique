@@ -7,7 +7,7 @@ if (isset($_POST['submit'])) {
 
     // Sécurisation des données
     $point_depart  = mysqli_real_escape_string($connexion, trim($_POST['point_depart']));
-    $point_arrive  = mysqli_real_escape_string($connexion, trim($_POST['point_arrive']));
+    $point_arrivee  = mysqli_real_escape_string($connexion, trim($_POST['point_arrivee']));
     $date_heure = str_replace("T", " ", $_POST['date_heure']);
     // Initialiser le chemin image
     $chemin = "";
@@ -29,12 +29,12 @@ if (isset($_POST['submit'])) {
     }
 
     // Vérification des champs obligatoires
-    if (!empty($point_depart) && !empty($point_arrive) && !empty($date_heure)) {
+    if (!empty($point_depart) && !empty($point_arrivee) && !empty($date_heure)) {
 
         $requete = "INSERT INTO courses 
-                    (point_depart, point_arrive, date_heure, statut, image_vehicule)
+                    (point_depart, point_arrivee, date_heure, statut, image_vehicule)
                     VALUES 
-                    ('$point_depart', '$point_arrive', '$date_heure', 'en attente', '$chemin')";
+                    ('$point_depart', '$point_arrivee', '$date_heure', 'en attente', '$chemin')";
 
         $execution = mysqli_query($connexion, $requete);
 
